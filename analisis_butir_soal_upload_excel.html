@@ -1,0 +1,1050 @@
+<h2 class="sr-only">Analisis butir soal pilihan ganda dengan upload Excel — validitas, daya pembeda, tingkat kesukaran,
+  reliabilitas KR-20</h2>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;450;500;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  body,
+  html {
+    font-family: 'Sofia Sans', Arial, sans-serif;
+    background: #F3F0EE;
+    color: #141413
+  }
+
+  .app {
+    padding: 0 0 80px
+  }
+
+  .nav-pill {
+    background: #fff;
+    border-radius: 999px;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    margin: 18px auto 0;
+    max-width: 680px;
+    width: calc(100% - 32px)
+  }
+
+  .nav-brand {
+    font-size: 14px;
+    font-weight: 700;
+    color: #141413;
+    letter-spacing: -0.02em;
+    flex-shrink: 0
+  }
+
+  .brand-r {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #EB001B
+  }
+
+  .brand-y {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #F79E1B;
+    margin-left: -4px
+  }
+
+  .nav-step {
+    font-size: 12px;
+    font-weight: 700;
+    color: #696969;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    margin-left: auto
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px
+  }
+
+  .step {
+    display: none
+  }
+
+  .step.active {
+    display: block
+  }
+
+  .hero {
+    margin: 36px 0 28px
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #141413;
+    margin-bottom: 10px
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #F37338;
+    flex-shrink: 0
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #141413;
+    margin-bottom: 8px
+  }
+
+  p.sub {
+    font-size: 15px;
+    font-weight: 450;
+    line-height: 1.4;
+    color: #696969;
+    margin-bottom: 0
+  }
+
+  .stadium {
+    background: #fff;
+    border-radius: 36px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.07)
+  }
+
+  .info-box {
+    background: #FCFBFA;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 450;
+    color: #696969;
+    line-height: 1.5;
+    margin-bottom: 20px
+  }
+
+  .info-box strong {
+    color: #141413
+  }
+
+  .divider {
+    height: 1px;
+    background: #D1CDC7;
+    margin: 16px 0
+  }
+
+  /* Upload zone */
+  .upload-zone {
+    border: 1.5px dashed #D1CDC7;
+    border-radius: 24px;
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: #FCFBFA;
+    margin-bottom: 20px
+  }
+
+  .upload-zone:hover,
+  .upload-zone.drag {
+    border-color: #F37338;
+    background: #FFF8F4
+  }
+
+  .upload-zone.loaded {
+    border-color: #3B6D11;
+    background: #EAF3DE;
+    border-style: solid
+  }
+
+  .upload-icon {
+    font-size: 40px;
+    color: #D1CDC7;
+    margin-bottom: 10px
+  }
+
+  .upload-zone.loaded .upload-icon {
+    color: #3B6D11
+  }
+
+  .upload-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #141413;
+    margin-bottom: 4px
+  }
+
+  .upload-sub {
+    font-size: 13px;
+    color: #696969
+  }
+
+  .upload-zone.loaded .upload-sub {
+    color: #3B6D11
+  }
+
+  input[type=file] {
+    display: none
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: #fff;
+    border-radius: 999px;
+    padding: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04)
+  }
+
+  .tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #696969;
+    border-radius: 999px;
+    padding: 9px 12px;
+    font-family: 'Sofia Sans', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center
+  }
+
+  .tab.active {
+    background: #141413;
+    color: #F3F0EE
+  }
+
+  /* Metric cards */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px
+  }
+
+  .metric {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04)
+  }
+
+  .m-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #696969;
+    margin-bottom: 6px
+  }
+
+  .m-val {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #141413;
+    line-height: 1
+  }
+
+  .m-sub {
+    font-size: 11px;
+    color: #D1CDC7;
+    margin-top: 3px
+  }
+
+  /* Table */
+  .tbl-card {
+    background: #fff;
+    border-radius: 32px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    overflow: hidden
+  }
+
+  .tbl-scroll {
+    overflow-x: auto
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-family: 'Sofia Sans', Arial, sans-serif
+  }
+
+  th {
+    background: #F3F0EE;
+    color: #696969;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 8px 8px;
+    text-align: left;
+    border-bottom: 1px solid #D1CDC7;
+    white-space: nowrap
+  }
+
+  td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #F4F4F4;
+    vertical-align: middle;
+    color: #141413;
+    font-weight: 450
+  }
+
+  tr:last-child td {
+    border-bottom: none
+  }
+
+  td.num {
+    text-align: center;
+    font-weight: 500
+  }
+
+  td.ctr {
+    text-align: center
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em
+  }
+
+  .b-valid {
+    background: #D4F0DF;
+    color: #0A4D24
+  }
+
+  .b-invalid {
+    background: #FDE8E8;
+    color: #7A1515
+  }
+
+  .b-mudah {
+    background: #FEF3E2;
+    color: #7A4208
+  }
+
+  .b-sedang {
+    background: #D4F0DF;
+    color: #0A4D24
+  }
+
+  .b-sukar {
+    background: #FDE8E8;
+    color: #7A1515
+  }
+
+  .b-bs {
+    background: #D4F0DF;
+    color: #0A4D24
+  }
+
+  .b-baik {
+    background: #DCE8FB;
+    color: #1A3D7A
+  }
+
+  .b-cukup {
+    background: #FEF3E2;
+    color: #7A4208
+  }
+
+  .b-jelek {
+    background: #FDE8E8;
+    color: #7A1515
+  }
+
+  .chart-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04)
+  }
+
+  .chart-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #696969;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px
+  }
+
+  .chart-eyebrow::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #F37338
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #141413;
+    color: #F3F0EE;
+    border: none;
+    border-radius: 16px;
+    padding: 10px 24px;
+    font-family: 'Sofia Sans', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s
+  }
+
+  .btn-primary:hover {
+    opacity: 0.85
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: #696969;
+    border: none;
+    padding: 10px 0;
+    font-family: 'Sofia Sans', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer
+  }
+
+  .btn-ghost:hover {
+    color: #141413
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 4px
+  }
+
+  /* Preview table on step 2 */
+  .preview-scroll {
+    overflow-x: auto;
+    max-height: 320px;
+    overflow-y: auto;
+    border-radius: 16px;
+    border: 1px solid #D1CDC7
+  }
+
+  .preview-scroll table th {
+    position: sticky;
+    top: 0;
+    z-index: 2
+  }
+
+  .kunci-cell {
+    font-weight: 700;
+    color: #CF4500
+  }
+
+  .step-dot {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #F3F0EE;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #696969;
+    margin-right: 6px
+  }
+
+  /* Manual tab */
+  .manual-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #696969;
+    margin-bottom: 6px;
+    display: block
+  }
+
+  .cell-inp {
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid #D1CDC7;
+    background: #F3F0EE;
+    color: #141413;
+    font-family: 'Sofia Sans', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 8px;
+    width: 44px;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.15s
+  }
+
+  .cell-inp:focus {
+    border-color: #141413;
+    background: #fff
+  }
+
+  .err-banner {
+    background: #FDE8E8;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #7A1515;
+    margin-bottom: 16px;
+    display: none
+  }
+</style>
+
+<div class="app">
+  <nav class="nav-pill">
+    <div class="nav-brand"><span class="brand-r"></span><span class="brand-y"></span> Analisis Soal</div>
+    <div style="flex:1;text-align:center;font-size:13px;font-weight:500;color:#696969">Pilihan Ganda</div>
+    <div class="nav-step" id="nav-step">Langkah 1 / 3</div>
+  </nav>
+
+  <div class="page">
+
+    <!-- STEP 1: INPUT MODE -->
+    <div class="step active" id="step-input">
+      <div class="hero">
+        <div class="eyebrow">Input data</div>
+        <h1>Pilih cara input</h1>
+        <p class="sub">Upload sheet Input Data dari Excel, atau isi jawaban manual.</p>
+      </div>
+
+      <div class="stadium">
+        <div style="display:flex;gap:8px;margin-bottom:20px;background:#F3F0EE;border-radius:999px;padding:4px">
+          <button class="tab active" id="tab-upload-btn" onclick="switchInputMode('upload')" style="flex:1">Upload
+            Excel</button>
+          <button class="tab" id="tab-manual-btn" onclick="switchInputMode('manual')" style="flex:1">Input
+            Manual</button>
+        </div>
+
+        <!-- UPLOAD MODE -->
+        <div id="mode-upload">
+          <div class="info-box">
+            Upload sheet <strong>✏️ Input Data</strong> dari file Excel yang sudah anda buat. Web akan membaca kunci
+            jawaban (baris KUNCI JAWABAN) dan jawaban siswa (baris 4–23), lalu menghitung hasil yang
+            <strong>identik</strong> dengan Excel.
+          </div>
+          <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()"
+            ondragover="ev.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')"
+            ondrop="handleDrop(event)">
+            <div class="upload-icon"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i></div>
+            <div class="upload-title" id="upload-title">Klik atau seret file Excel ke sini</div>
+            <div class="upload-sub" id="upload-sub">Format: .xlsx — sheet "✏️ Input Data"</div>
+          </div>
+          <input type="file" id="file-input" accept=".xlsx" onchange="handleFileSelect(event)">
+          <div class="err-banner" id="err-banner"></div>
+          <div id="preview-wrap" style="display:none;margin-bottom:20px">
+            <div
+              style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#696969;margin-bottom:8px">
+              Preview data terbaca</div>
+            <div class="preview-scroll">
+              <table id="preview-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANUAL MODE -->
+        <div id="mode-manual" style="display:none">
+          <div class="info-box">Isi jumlah soal dan siswa, lalu isi kunci dan jawaban tiap siswa (A–E).</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+            <div><span class="manual-label">Jumlah soal</span><input type="number" id="m-nsoal" min="1" max="20"
+                value="10"
+                style="width:100%;height:40px;border-radius:999px;border:1.5px solid #141413;background:#fff;font-family:'Sofia Sans',Arial,sans-serif;font-size:15px;font-weight:500;padding:0 16px">
+            </div>
+            <div><span class="manual-label">Jumlah siswa</span><input type="number" id="m-nsis" min="2" max="20"
+                value="5"
+                style="width:100%;height:40px;border-radius:999px;border:1.5px solid #141413;background:#fff;font-family:'Sofia Sans',Arial,sans-serif;font-size:15px;font-weight:500;padding:0 16px">
+            </div>
+          </div>
+          <div id="manual-tbl-wrap" style="display:none;margin-bottom:16px">
+            <div class="preview-scroll">
+              <table id="manual-table"></table>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-primary" onclick="buildManualTable()">Buat tabel</button>
+            <button id="btn-isi-contoh" class="btn-ghost" style="display:none" onclick="isiContoh()">Isi contoh
+              data</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="btn-analisis" onclick="doAnalisis()" style="display:none">Analisis <i
+            class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: HASIL -->
+    <div class="step" id="step-hasil">
+      <div class="hero">
+        <div class="eyebrow">Hasil analisis</div>
+        <h1>Laporan butir soal</h1>
+      </div>
+
+      <div class="metric-grid" id="summary-cards"></div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('tab-detail',this)">Per butir soal</button>
+        <button class="tab" onclick="showTab('tab-chart',this)">Grafik</button>
+        <button class="tab" onclick="showTab('tab-skor',this)">Skor siswa</button>
+      </div>
+
+      <div id="tab-detail">
+        <div class="tbl-card">
+          <div class="tbl-scroll">
+            <table id="result-table"></table>
+          </div>
+        </div>
+      </div>
+      <div id="tab-chart" style="display:none">
+        <div class="chart-card">
+          <div class="chart-eyebrow">Tingkat kesukaran (p)</div>
+          <div style="position:relative;height:220px"><canvas id="chart-tk" role="img"
+              aria-label="Grafik tingkat kesukaran"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-eyebrow">Daya pembeda (D)</div>
+          <div style="position:relative;height:220px"><canvas id="chart-dp" role="img"
+              aria-label="Grafik daya pembeda"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-eyebrow">Korelasi validitas (r-pbis)</div>
+          <div style="position:relative;height:220px"><canvas id="chart-val" role="img"
+              aria-label="Grafik validitas"></canvas></div>
+        </div>
+      </div>
+      <div id="tab-skor" style="display:none">
+        <div class="tbl-card">
+          <div class="tbl-scroll">
+            <table id="skor-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-top:8px">
+        <button class="btn-ghost" onclick="goBack()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Ubah
+          data</button>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+
+  <!-- KR-20 footer -->
+  <div id="kr20-footer"
+    style="display:none;background:#141413;border-radius:36px 36px 0 0;padding:36px 32px 48px;margin-top:60px;max-width:680px;margin-left:auto;margin-right:auto">
+    <div
+      style="font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#696969;margin-bottom:12px">
+      Reliabilitas KR-20</div>
+    <div id="kr20-detail" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+    <svg viewBox="0 0 640 20" style="width:100%;margin:20px 0 16px" aria-hidden="true">
+      <path d="M0 15 Q160 2 320 10 Q480 18 640 5" stroke="#F37338" stroke-width="1" fill="none" opacity="0.5" />
+    </svg>
+    <div style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6">TK: p ≥ 0.76 Mudah · 0.31–0.75 Sedang · ≤
+      0.30 Sukar &nbsp;|&nbsp; DP: ≥ 0.40 Baik Sekali · 0.30 Baik · 0.20 Cukup · &lt;0.20 Jelek &nbsp;|&nbsp; KR-20: ≥
+      0.90 ST · ≥ 0.80 T · ≥ 0.70 C</div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  // ══════════════════════════════════════════════════════
+  // STATE
+  // ══════════════════════════════════════════════════════
+  let kunci = [], jawaban = [], namasSiswa = [];
+  let chartTK = null, chartDP = null, chartVal = null;
+  let inputMode = 'upload', dataReady = false;
+
+  // ══════════════════════════════════════════════════════
+  // NAVIGATION
+  // ══════════════════════════════════════════════════════
+  function showStep(id) {
+    ['step-input', 'step-hasil'].forEach(s => document.getElementById(s).classList.toggle('active', s === id));
+    const map = { 'step-input': 'Langkah 1 / 3', 'step-hasil': 'Langkah 3 / 3' };
+    document.getElementById('nav-step').textContent = map[id];
+    document.getElementById('kr20-footer').style.display = id === 'step-hasil' ? 'block' : 'none';
+  }
+  function showTab(id, btn) {
+    ['tab-detail', 'tab-chart', 'tab-skor'].forEach(t => { const el = document.getElementById(t); if (el) el.style.display = t === id ? 'block' : 'none'; });
+    document.querySelectorAll('#step-hasil .tabs .tab').forEach(t => t.classList.toggle('active', t === btn));
+  }
+  function goBack() { showStep('step-input'); }
+  function switchInputMode(mode) {
+    inputMode = mode;
+    document.getElementById('mode-upload').style.display = mode === 'upload' ? 'block' : 'none';
+    document.getElementById('mode-manual').style.display = mode === 'manual' ? 'block' : 'none';
+    document.getElementById('tab-upload-btn').classList.toggle('active', mode === 'upload');
+    document.getElementById('tab-manual-btn').classList.toggle('active', mode === 'manual');
+    document.getElementById('btn-analisis').style.display = 'none';
+    dataReady = false;
+  }
+
+  // ══════════════════════════════════════════════════════
+  // EXCEL UPLOAD — membaca struktur persis sheet Input Data
+  // Row 3 (index 2) = KUNCI JAWABAN, col B=nama(idx1), col C..V=soal(idx 2..21)
+  // Row 4..23 (index 3..22) = siswa
+  // ══════════════════════════════════════════════════════
+  function showErr(msg) { const b = document.getElementById('err-banner'); b.textContent = msg; b.style.display = 'block'; }
+  function clearErr() { document.getElementById('err-banner').style.display = 'none'; }
+
+  function handleDrop(ev) {
+    ev.preventDefault();
+    document.getElementById('upload-zone').classList.remove('drag');
+    const f = ev.dataTransfer.files[0];
+    if (f) readExcel(f);
+  }
+  function handleFileSelect(ev) {
+    const f = ev.target.files[0];
+    if (f) readExcel(f);
+  }
+
+  function readExcel(file) {
+    clearErr();
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const wb = XLSX.read(e.target.result, { type: 'array' });
+        // Cari sheet Input Data (nama bisa dengan/tanpa emoji)
+        let sheetName = wb.SheetNames.find(n => n.includes('Input Data'));
+        if (!sheetName) {
+          // fallback: coba sheet pertama
+          sheetName = wb.SheetNames[0];
+          showErr(`Sheet "✏️ Input Data" tidak ditemukan. Menggunakan sheet "${sheetName}" — pastikan strukturnya sama.`);
+        }
+        const ws = wb.Sheets[sheetName];
+        // Konversi ke array of arrays (raw values, no header)
+        const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+        // Temukan baris KUNCI JAWABAN: cari baris yang col B = "KUNCI JAWABAN"
+        let kunciRowIdx = -1;
+        for (let r = 0; r < raw.length; r++) {
+          const v = String(raw[r][1] || '').trim().toUpperCase();
+          if (v === 'KUNCI JAWABAN') { kunciRowIdx = r; break; }
+        }
+        if (kunciRowIdx < 0) { showErr('Baris "KUNCI JAWABAN" tidak ditemukan di kolom B. Pastikan sheet yang diupload adalah ✏️ Input Data.'); return; }
+
+        // Baca kunci dari kunciRowIdx, col index 2.. sampai tidak kosong
+        const kunciRow = raw[kunciRowIdx];
+        const rawKunci = [];
+        for (let c = 2; c < kunciRow.length; c++) {
+          const v = String(kunciRow[c] || '').trim().toUpperCase();
+          if (v === '' || !['A', 'B', 'C', 'D', 'E'].includes(v)) break;
+          rawKunci.push(v);
+        }
+        if (rawKunci.length === 0) { showErr('Kunci jawaban kosong. Isi dulu kunci di baris KUNCI JAWABAN sebelum upload.'); return; }
+
+        // Baca jawaban siswa: baris setelah kunciRowIdx
+        const rawJawaban = [];
+        const rawNamas = [];
+        for (let r = kunciRowIdx + 1; r < raw.length; r++) {
+          const row = raw[r];
+          const nama = String(row[1] || '').trim();
+          if (!nama) continue; // skip baris kosong
+          const baris = [];
+          let valid = true;
+          for (let c = 2; c < 2 + rawKunci.length; c++) {
+            const v = String(row[c] || '').trim().toUpperCase();
+            if (!['A', 'B', 'C', 'D', 'E'].includes(v)) { valid = false; break; }
+            baris.push(v);
+          }
+          if (!valid) continue; // skip siswa dengan jawaban tidak lengkap
+          rawJawaban.push(baris);
+          rawNamas.push(nama);
+        }
+
+        if (rawJawaban.length < 2) { showErr(`Hanya ${rawJawaban.length} siswa dengan data lengkap. Minimal 2 siswa diperlukan.`); return; }
+
+        kunci = rawKunci; jawaban = rawJawaban; namasSiswa = rawNamas;
+        renderPreview();
+        dataReady = true;
+        document.getElementById('btn-analisis').style.display = 'inline-flex';
+
+        // Update upload zone UI
+        const uz = document.getElementById('upload-zone');
+        uz.classList.add('loaded');
+        document.getElementById('upload-title').textContent = `${file.name} — terbaca`;
+        document.getElementById('upload-sub').textContent = `${rawKunci.length} soal · ${rawJawaban.length} siswa`;
+
+      } catch (err) { showErr('Gagal membaca file: ' + err.message); }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function renderPreview() {
+    const wrap = document.getElementById('preview-wrap');
+    const tbl = document.getElementById('preview-table');
+    let h = '<thead><tr><th>Nama</th>';
+    for (let i = 0; i < kunci.length; i++) h += `<th>S${i + 1}</th>`;
+    h += '</tr></thead><tbody>';
+    // Kunci row
+    h += `<tr><td class="kunci-cell">KUNCI</td>`;
+    kunci.forEach(k => h += `<td class="kunci-cell ctr">${k}</td>`);
+    h += '</tr>';
+    // Max 5 siswa preview
+    jawaban.slice(0, 5).forEach((b, i) => {
+      h += `<tr><td>${namasSiswa[i] || 'Siswa ' + (i + 1)}</td>`;
+      b.forEach((j, qi) => {
+        const ok = j === kunci[qi];
+        h += `<td class="ctr" style="color:${ok ? '#0A4D24' : '#7A1515'}">${j}</td>`;
+      });
+      h += '</tr>';
+    });
+    if (jawaban.length > 5) h += `<tr><td colspan="${kunci.length + 1}" style="text-align:center;color:#696969;padding:6px">... dan ${jawaban.length - 5} siswa lainnya</td></tr>`;
+    h += '</tbody>';
+    tbl.innerHTML = h;
+    wrap.style.display = 'block';
+  }
+
+  // ══════════════════════════════════════════════════════
+  // MANUAL INPUT
+  // ══════════════════════════════════════════════════════
+  let mNSoal = 0, mNSis = 0;
+  function buildManualTable() {
+    mNSoal = parseInt(document.getElementById('m-nsoal').value) || 10;
+    mNSis = parseInt(document.getElementById('m-nsis').value) || 5;
+    if (mNSoal < 1 || mNSoal > 20 || mNSis < 2 || mNSis > 20) { alert('Soal 1-20, siswa 2-20'); return; }
+    const wrap = document.getElementById('manual-tbl-wrap');
+    const tbl = document.getElementById('manual-table');
+    let h = '<thead><tr><th>Nama</th>';
+    for (let i = 0; i < mNSoal; i++) h += `<th>S${i + 1}</th>`;
+    h += '</tr></thead><tbody>';
+    h += '<tr><td style="font-weight:700;color:#CF4500;font-size:11px">KUNCI</td>';
+    for (let i = 0; i < mNSoal; i++) h += `<td><input class="cell-inp" id="mk_${i}" maxlength="1" oninput="navCell(event,'k',${i},0)" aria-label="Kunci soal ${i + 1}"></td>`;
+    h += '</tr>';
+    for (let s = 0; s < mNSis; s++) {
+      h += `<tr><td><input style="height:24px;border-radius:999px;border:1px solid #D1CDC7;background:#F3F0EE;font-size:12px;padding:0 8px;width:80px;outline:none" id="mnam_${s}" value="Siswa ${s + 1}"></td>`;
+      for (let i = 0; i < mNSoal; i++) h += `<td><input class="cell-inp" id="ms_${s}_${i}" maxlength="1" oninput="navCell(event,'s',${i},${s})" aria-label="Siswa ${s + 1} soal ${i + 1}"></td>`;
+      h += '</tr>';
+    }
+    h += '</tbody>';
+    tbl.innerHTML = h;
+    wrap.style.display = 'block';
+    document.getElementById('btn-isi-contoh').style.display = 'inline-flex';
+    document.getElementById('btn-analisis').style.display = 'none';
+    dataReady = false;
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // show analisis btn after slight delay
+    document.getElementById('btn-analisis').style.display = 'inline-flex';
+  }
+  function navCell(e, type, qi, si) {
+    const v = e.target.value.toUpperCase();
+    e.target.value = v;
+    if (['A', 'B', 'C', 'D', 'E'].includes(v)) {
+      const nextSi = type === 'k' ? 0 : si + 1;
+      const nextId = type === 'k' ? `ms_0_${qi}` : (si + 1 < mNSis ? `ms_${si + 1}_${qi}` : `ms_0_${qi + 1 < mNSoal ? qi + 1 : 0}`);
+      const next = document.getElementById(nextId);
+      if (next) { next.focus(); }
+    }
+  }
+  function isiContoh() {
+    const ks = ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'B'];
+    const sd = [
+      ['A', 'B', 'A', 'D', 'A', 'A', 'C', 'D', 'B', 'B', 'C', 'D', 'A', 'A', 'C', 'D', 'A', 'B', 'C', 'B'],
+      ['A', 'B', 'C', 'A', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'A', 'B', 'B', 'C', 'D', 'B', 'B', 'A', 'B'],
+      ['B', 'B', 'C', 'D', 'A', 'B', 'B', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'B'],
+      ['A', 'A', 'C', 'D', 'B', 'B', 'C', 'D', 'A', 'A', 'C', 'D', 'A', 'B', 'A', 'D', 'A', 'B', 'C', 'B'],
+      ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'B']
+    ];
+    for (let i = 0; i < mNSoal; i++) { const el = document.getElementById(`mk_${i}`); if (el) el.value = ks[i] || 'A'; }
+    for (let s = 0; s < mNSis; s++) for (let i = 0; i < mNSoal; i++) {
+      const el = document.getElementById(`ms_${s}_${i}`);
+      if (el) el.value = (sd[s] && sd[s][i]) || 'A';
+    }
+    dataReady = true;
+  }
+  function getManualData() {
+    const k = [];
+    for (let i = 0; i < mNSoal; i++) {
+      const v = (document.getElementById(`mk_${i}`)?.value || '').trim().toUpperCase();
+      if (!['A', 'B', 'C', 'D', 'E'].includes(v)) { alert(`Kunci soal ${i + 1} tidak valid`); return null; }
+      k.push(v);
+    }
+    const j = []; const nms = [];
+    for (let s = 0; s < mNSis; s++) {
+      const b = [];
+      for (let i = 0; i < mNSoal; i++) {
+        const v = (document.getElementById(`ms_${s}_${i}`)?.value || '').trim().toUpperCase();
+        if (!['A', 'B', 'C', 'D', 'E'].includes(v)) { alert(`Jawaban siswa ${s + 1} soal ${i + 1} tidak valid`); return null; }
+        b.push(v);
+      }
+      j.push(b);
+      nms.push(document.getElementById(`mnam_${s}`)?.value || `Siswa ${s + 1}`);
+    }
+    return { k, j, nms };
+  }
+
+  // ══════════════════════════════════════════════════════
+  // ANALISIS — rumus IDENTIK dengan Excel v3
+  // ══════════════════════════════════════════════════════
+  function doAnalisis() {
+    if (inputMode === 'manual') {
+      const d = getManualData(); if (!d) return;
+      kunci = d.k; jawaban = d.j; namasSiswa = d.nms;
+    }
+    if (!kunci.length || !jawaban.length) { alert('Data belum siap'); return; }
+    hitungDanTampil();
+    showStep('step-hasil');
+    showTab('tab-detail', document.querySelector('#step-hasil .tabs .tab'));
+    setTimeout(() => renderCharts(), 120);
+  }
+
+  function stdevp(arr) {
+    // Populasi /N — sesuai STDEVP Excel dan varians KR-20
+    const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+    return Math.sqrt(arr.reduce((a, v) => a + Math.pow(v - mean, 2), 0) / arr.length);
+  }
+  function average(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+
+  function hitungDanTampil() {
+    const nSoal = kunci.length, nSiswa = jawaban.length;
+
+    // ── Skor per siswa (SUMPRODUCT match mask, identik Excel)
+    const skor = jawaban.map(b => b.reduce((acc, j, i) => acc + (j === kunci[i] ? 1 : 0), 0));
+
+    // ── TK(p) per soal: COUNTIF(ans, kunci) / N  — identik Excel
+    const p = kunci.map((_, qi) => jawaban.filter(b => b[qi] === kunci[qi]).length / nSiswa);
+
+    // ── DP per soal: (B_atas - B_bawah) / top27_n
+    //    LARGE(skor, top27_n) / SMALL(skor, top27_n) cutoff
+    //    Excel: SUMPRODUCT((ans=kunci)*(skor>=LARGE), SUMPRODUCT((ans=kunci)*(skor<=SMALL))
+    const top27n = Math.max(1, Math.round(nSiswa * 0.27));
+    const sorted = [...skor].sort((a, b) => b - a);
+    const largeCut = sorted[top27n - 1];  // LARGE(skor, top27n)
+    const smallCut = sorted[nSiswa - top27n]; // SMALL(skor, top27n)
+    const dp = kunci.map((_, qi) => {
+      const bTop = jawaban.filter((b, si) => b[qi] === kunci[qi] && skor[si] >= largeCut).length;
+      const bBot = jawaban.filter((b, si) => b[qi] === kunci[qi] && skor[si] <= smallCut).length;
+      return (bTop - bBot) / top27n;
+    });
+
+    // ── r-pbis per soal: (Mp - Mt) / St * sqrt(p/q)
+    //    Mp = SUMPRODUCT((ans=kunci)*skor) / COUNTIF(ans, kunci)
+    //    Mt = AVERAGE(skor), St = STDEVP(skor) — identik Excel STDEVP
+    const mt = average(skor);
+    const st = stdevp(skor);
+    const rpbis = kunci.map((_, qi) => {
+      const nBenar = jawaban.filter(b => b[qi] === kunci[qi]).length;
+      if (nBenar === 0 || nBenar === nSiswa) return 0;
+      const mp = jawaban.reduce((acc, b, si) => acc + (b[qi] === kunci[qi] ? skor[si] : 0), 0) / nBenar;
+      const pi = p[qi], qi2 = 1 - pi;
+      if (qi2 <= 0) return 0;
+      return ((mp - mt) / st) * Math.sqrt(pi / qi2);
+    });
+
+    // ── r-kritis: IF(N>=30,0.361,IF(N>=25,0.396,... )) — identik Excel F4
+    const rKritis = nSiswa >= 30 ? 0.361 : nSiswa >= 25 ? 0.396 : nSiswa >= 20 ? 0.444 : nSiswa >= 15 ? 0.514 : 0.576;
+
+    // ── KR-20:
+    //    Vt = SUMPRODUCT((skor-mean)^2) / N   (varians populasi /N)
+    //    Σpq = SUMPRODUCT(p*(1-p)) mask kunci non-blank → semua soal ada kunci
+    //    KR-20 = k/(k-1) * (1 - Σpq/Vt)
+    const Vt = Math.pow(stdevp(skor), 2);  // stdevp^2 = variance populasi
+    const sumPQ = p.reduce((acc, pi) => acc + pi * (1 - pi), 0);
+    const KR20 = nSoal > 1 ? (nSoal / (nSoal - 1)) * (1 - sumPQ / Vt) : 0;
+
+    const nValid = rpbis.filter(r => r >= rKritis).length;
+    const krLabel = KR20 >= 0.9 ? 'Sangat Tinggi' : KR20 >= 0.8 ? 'Tinggi' : KR20 >= 0.7 ? 'Cukup' : KR20 >= 0.6 ? 'Rendah' : 'Sangat Rendah';
+
+    // Simpan ke window untuk chart
+    window._p = p; window._dp = dp; window._rpbis = rpbis; window._rKritis = rKritis;
+
+    // ── Summary cards
+    document.getElementById('summary-cards').innerHTML = `
+    <div class="metric"><div class="m-lbl">Soal valid</div><div class="m-val">${nValid}/${nSoal}</div><div class="m-sub">r ≥ ${rKritis}</div></div>
+    <div class="metric"><div class="m-lbl">KR-20</div><div class="m-val">${KR20.toFixed(3)}</div><div class="m-sub">${krLabel}</div></div>
+    <div class="metric"><div class="m-lbl">Rata-rata skor</div><div class="m-val">${average(skor).toFixed(2)}</div><div class="m-sub">dari ${nSoal} soal</div></div>
+    <div class="metric"><div class="m-lbl">Varians</div><div class="m-val">${Vt.toFixed(2)}</div><div class="m-sub">populasi (÷N)</div></div>
+  `;
+
+    // ── Hasil per soal
+    const tkLbl = pi => pi >= 0.76 ? ['Mudah', 'b-mudah'] : pi >= 0.31 ? ['Sedang', 'b-sedang'] : ['Sukar', 'b-sukar'];
+    const dpLbl = d => d >= 0.4 ? ['Baik Sekali', 'b-bs'] : d >= 0.3 ? ['Baik', 'b-baik'] : d >= 0.2 ? ['Cukup', 'b-cukup'] : ['Jelek', 'b-jelek'];
+    let rth = '<thead><tr><th>#</th><th>Kunci</th><th>TK (p)</th><th>Kat. TK</th><th>DP (D)</th><th>Kat. DP</th><th>r-pbis</th><th>Validitas</th></tr></thead><tbody>';
+    let rtb = '';
+    for (let i = 0; i < nSoal; i++) {
+      const [tkt, tkc] = tkLbl(p[i]); const [dpt, dpc] = dpLbl(dp[i]); const valid = rpbis[i] >= rKritis;
+      rtb += `<tr><td class="ctr" style="color:#D1CDC7">${i + 1}</td><td class="ctr" style="font-weight:700">${kunci[i]}</td><td class="num">${p[i].toFixed(3)}</td><td><span class="badge ${tkc}">${tkt}</span></td><td class="num">${dp[i].toFixed(3)}</td><td><span class="badge ${dpc}">${dpt}</span></td><td class="num">${rpbis[i].toFixed(3)}</td><td><span class="badge ${valid ? 'b-valid' : 'b-invalid'}">${valid ? 'Valid' : 'Tidak Valid'}</span></td></tr>`;
+    }
+    document.getElementById('result-table').innerHTML = rth + rtb + '</tbody>';
+
+    // ── Skor siswa
+    let sth = '<thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>% Benar</th><th>Predikat</th><th>Status</th></tr></thead><tbody>'; let stb = '';
+    skor.forEach((s, i) => {
+      const pct = (s / nSoal * 100).toFixed(1);
+      const prd = s / nSoal >= 0.8 ? ['Sangat Baik', 'b-sedang'] : s / nSoal >= 0.6 ? ['Baik', 'b-baik'] : s / nSoal >= 0.4 ? ['Cukup', 'b-cukup'] : ['Kurang', 'b-jelek'];
+      const tuntas = s / nSoal >= 0.6;
+      stb += `<tr><td class="ctr" style="color:#D1CDC7">${i + 1}</td><td>${namasSiswa[i] || 'Siswa ' + (i + 1)}</td><td class="num">${s}</td><td>${pct}%</td><td><span class="badge ${prd[1]}">${prd[0]}</span></td><td><span class="badge ${tuntas ? 'b-valid' : 'b-invalid'}">${tuntas ? 'Tuntas ✓' : 'Tidak Tuntas'}</span></td></tr>`;
+    });
+    document.getElementById('skor-table').innerHTML = sth + stb + '</tbody>';
+
+    // ── KR-20 footer detail
+    const krfItems = [
+      ['N Soal (k)', nSoal], ['N Siswa', nSiswa], ['Mean Skor', average(skor).toFixed(3)],
+      ['Varians Skor (Vt)', Vt.toFixed(3)], ['Σp·q', sumPQ.toFixed(3)], ['r-kritis', rKritis],
+      ['KR-20', KR20.toFixed(3)], ['Keputusan', KR20 >= 0.7 ? 'Reliabel ✓' : 'Perlu Revisi ✗']
+    ];
+    document.getElementById('kr20-detail').innerHTML = krfItems.map(([l, v]) =>
+      `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07)"><div style="font-size:10px;color:#696969;font-weight:700;text-transform:uppercase;letter-spacing:0.04em">${l}</div><div style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.85);margin-top:2px">${v}</div></div>`
+    ).join('');
+  }
+
+  function renderCharts() {
+    const p = window._p, dp = window._dp, rpbis = window._rpbis, rKritis = window._rKritis;
+    const labels = p.map((_, i) => `S${i + 1}`);
+    const fnt = { family: "'Sofia Sans', Arial, sans-serif", size: 11 };
+    const base = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: fnt, color: '#696969' }, grid: { display: false } }, y: { ticks: { font: fnt, color: '#696969' }, grid: { color: 'rgba(0,0,0,0.04)' } } } };
+    if (chartTK) chartTK.destroy();
+    if (chartDP) chartDP.destroy();
+    if (chartVal) chartVal.destroy();
+    chartTK = new Chart(document.getElementById('chart-tk'), { type: 'bar', data: { labels, datasets: [{ data: p.map(v => +v.toFixed(3)), backgroundColor: p.map(v => v >= 0.76 ? '#BA7517' : v >= 0.31 ? '#3B6D11' : '#A32D2D'), borderRadius: 4, borderWidth: 0 }] }, options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 0, max: 1 } } } });
+    chartDP = new Chart(document.getElementById('chart-dp'), { type: 'bar', data: { labels, datasets: [{ data: dp.map(v => +v.toFixed(3)), backgroundColor: dp.map(v => v >= 0.3 ? '#3B6D11' : v >= 0.2 ? '#185FA5' : '#A32D2D'), borderRadius: 4, borderWidth: 0 }] }, options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: -0.5, max: 1 } } } });
+    chartVal = new Chart(document.getElementById('chart-val'), { type: 'bar', data: { labels, datasets: [{ data: rpbis.map(v => +v.toFixed(3)), backgroundColor: rpbis.map(r => r >= rKritis ? '#3B6D11' : '#A32D2D'), borderRadius: 4, borderWidth: 0 }] }, options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: -1, max: 1 } } } });
+  }
+</script>
